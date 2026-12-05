@@ -1,0 +1,57 @@
+<h1>会員情報編集</h1>
+
+<%= form_with model: @customer, url: customer_path, method: :patch do |f| %>
+  <% if @customer.errors.any? %>
+    <div style="color: red;">
+      <ul>
+        <% @customer.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :last_name, "姓" %>
+    <%= f.text_field :last_name, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :first_name, "名" %>
+    <%= f.text_field :first_name, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :last_name_kana, "姓（カナ）" %>
+    <%= f.text_field :last_name_kana, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :first_name_kana, "名（カナ）" %>
+    <%= f.text_field :first_name_kana, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :postal_code, "郵便番号" %>
+    <%= f.text_field :postal_code, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :address, "住所" %>
+    <%= f.text_field :address, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :telephone_number, "電話番号" %>
+    <%= f.text_field :telephone_number, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :email_address, "メールアドレス" %>
+    <%= f.email_field :email_address, required: true %>
+  </div>
+
+  <%= f.submit "編集内容を保存する" %>
+<% end %>
+
+<%= link_to "マイページに戻る", mypage_path %>

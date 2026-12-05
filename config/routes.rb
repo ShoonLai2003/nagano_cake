@@ -1,14 +1,29 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # 管理者用
+  namespace :admin do
+    # 管理者トップページ
+    get '/', to: 'homes#top', as: :top
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+    resource :session, only: [:new, :create, :destroy]
+    # 他の管理者用ルーティング...
+  end
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
-  # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-  # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  # 顧客用
+  scope module: :public do
+    # トップページ
+    root 'homes#top'
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+    resource :session, only: [:new, :create, :destroy]
+
+    # 会員登録
+    get 'customers/sign_up', to: 'registrations#new', as: :new_customer_registration
+    post 'customers', to: 'registrations#create', as: :customer_registration
+
+    # マイページ
+    get 'customers/mypage', to: 'customers#show', as: :mypage
+    get 'customers/edit', to: 'customers#edit', as: :edit_customer
+    patch 'customers', to: 'customers#update', as: :customer
+
+    # 他の顧客用ルーティング...
+  end
 end

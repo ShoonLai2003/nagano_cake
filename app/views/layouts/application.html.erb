@@ -23,7 +23,40 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
-  </body>
+    <body>
+      <header>
+        <% if controller_path.start_with?("admin/") %>
+          <h2>ながのCAKE（管理者）</h2>
+
+          <nav>
+            <% if authenticated_admin? %>
+              <%= link_to "管理者トップ", admin_top_path %>
+              <%= button_to "ログアウト", admin_session_path, method: :delete %>
+            <% else %>
+              <%= link_to "ログイン", new_admin_session_path %>
+            <% end %>
+          </nav>
+
+        <% else %>
+          <h2><%= link_to "ながのCAKE", root_path %></h2>
+
+          <nav>
+            <% if authenticated_customer? %>
+              <%= link_to "マイページ", mypage_path %>
+              <%= button_to "ログアウト", session_path, method: :delete %>
+            <% else %>
+              <%= link_to "新規登録", new_customer_registration_path %>
+              <%= link_to "ログイン", new_session_path %>
+            <% end %>
+          </nav>
+        <% end %>
+      </header>
+
+      <hr>
+
+      <%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+      <%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+
+      <%= yield %>
+    </body>
 </html>
