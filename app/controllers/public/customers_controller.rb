@@ -16,7 +16,21 @@ class Public::CustomersController < Public::ApplicationController
     end
   end
 
-  private
+  def unsubscribe
+  end
+
+  def withdraw
+    @customer = current_customer
+
+    if @customer.update(is_active: false)
+      terminate_session
+      redirect_to root_path, notice: "退会処理が完了しました"
+    else
+      redirect_to unsubscribe_path, alert: "退会処理に失敗しました"
+    end
+  end
+
+private
 
   def customer_params
     params.require(:customer).permit(:last_name, :first_name, :last_name_kana, :first_name_kana, :postal_code, :address, :telephone_number, :email_address)

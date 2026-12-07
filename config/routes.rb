@@ -24,6 +24,10 @@ Rails.application.routes.draw do
     get 'customers/edit', to: 'customers#edit', as: :edit_customer
     patch 'customers', to: 'customers#update', as: :customer
 
+    # 退会機能
+    get 'customers/unsubscribe', to: 'customers#unsubscribe', as: :unsubscribe
+    patch 'customers/withdraw', to: 'customers#withdraw', as: :withdraw
+
     # 他の顧客用ルーティング...
   end
 end
