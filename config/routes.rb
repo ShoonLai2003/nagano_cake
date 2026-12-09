@@ -5,6 +5,10 @@ Rails.application.routes.draw do
     get '/', to: 'homes#top', as: :top
 
     resource :session, only: [:new, :create, :destroy]
+
+    # ジャンル機能
+    resources :genres, only: [:index, :create, :edit, :update]
+
     # 他の管理者用ルーティング...
   end
 

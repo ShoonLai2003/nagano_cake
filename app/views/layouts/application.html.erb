@@ -31,6 +31,7 @@
           <nav>
             <% if authenticated_admin? %>
               <%= link_to "管理者トップ", admin_top_path %>
+              <%= link_to "ジャンル一覧", admin_genres_path %>
               <%= button_to "ログアウト", admin_session_path, method: :delete %>
             <% else %>
               <%= link_to "ログイン", new_admin_session_path %>
