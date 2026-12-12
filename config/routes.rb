@@ -9,6 +9,9 @@ Rails.application.routes.draw do
     # ジャンル機能
     resources :genres, only: [:index, :create, :edit, :update]
 
+    # 商品機能
+    resources :items, only: [:new, :create, :index, :show, :edit, :update]
+
     # 他の管理者用ルーティング...
   end
 
