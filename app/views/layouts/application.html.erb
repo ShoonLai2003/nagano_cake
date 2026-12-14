@@ -34,6 +34,11 @@
               <%= link_to "商品一覧", admin_items_path %>
               <%= link_to "ジャンル一覧", admin_genres_path %>
               <%= button_to "ログアウト", admin_session_path, method: :delete %>
+
+              <%= form_with url: admin_items_path, method: :get do |f| %>
+                <%= f.text_field :item_name, placeholder: "商品名を検索" %>
+                <%= f.submit "検索" %>
+              <% end %>
             <% else %>
               <%= link_to "ログイン", new_admin_session_path %>
             <% end %>
@@ -45,10 +50,17 @@
           <nav>
             <% if authenticated_customer? %>
               <%= link_to "マイページ", mypage_path %>
+              <%= link_to "商品一覧", items_path %>
               <%= button_to "ログアウト", session_path, method: :delete %>
             <% else %>
+              <%= link_to "商品一覧", items_path %>
               <%= link_to "新規登録", new_customer_registration_path %>
               <%= link_to "ログイン", new_session_path %>
+            <% end %>
+
+            <%= form_with url: items_path, method: :get do |f| %>
+              <%= f.text_field :item_name, placeholder: "商品名を検索" %>
+              <%= f.submit "検索" %>
             <% end %>
           </nav>
         <% end %>

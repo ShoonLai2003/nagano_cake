@@ -1,0 +1,9 @@
+<h3>ジャンル検索</h3>
+
+<ul>
+  <% Genre.all.each do |genre| %>
+    <li>
+      <%= link_to genre.name, items_path(genre_name: genre.name) %>
+    </li>
+  <% end %>
+</ul>

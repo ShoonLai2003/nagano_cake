@@ -35,6 +35,9 @@ Rails.application.routes.draw do
     get 'customers/unsubscribe', to: 'customers#unsubscribe', as: :unsubscribe
     patch 'customers/withdraw', to: 'customers#withdraw', as: :withdraw
 
+    # 商品機能
+    resources :items, only: [:index, :show]
+
     # 他の顧客用ルーティング...
   end
 end

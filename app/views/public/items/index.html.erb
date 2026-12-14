@@ -1,0 +1,25 @@
+<%= render "genre_search" %>
+
+<% if params[:genre_name].present? %>
+  <h2><%= params[:genre_name] %>一覧（全<%= @items.total_count %>件）</h2>
+<% else %>
+  <h2>商品一覧（全<%= @items.total_count %>件）</h2>
+<% end %>
+
+<div>
+  <% @items.each do |item| %>
+    <div>
+      <% if item.image.attached? %>
+        <%= link_to item_path(item) do %>
+          <%= image_tag item.image, width: 200 %>
+        <% end %>
+      <% end %>
+
+      <p><%= link_to item.name, item_path(item) %></p>
+
+      <p>￥<%= number_with_delimiter(item.price) %></p>
+    </div>
+  <% end %>
+</div>
+
+<%= paginate @items %>

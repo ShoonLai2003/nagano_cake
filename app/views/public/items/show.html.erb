@@ -1,0 +1,21 @@
+<%= render "genre_search" %>
+
+<h2>商品詳細</h2>
+
+<div>
+  <% if @item.image.attached? %>
+    <%= image_tag @item.image, width: 300 %>
+  <% end %>
+</div>
+
+<div>
+  <h3><%= @item.name %></h3>
+
+  <p><%= @item.introduction %></p>
+
+  <p>
+    ￥<%= number_with_delimiter(@item.price * 110 / 100) %>（税込）
+  </p>
+</div>
+
+<%= link_to "商品一覧に戻る", items_path %>

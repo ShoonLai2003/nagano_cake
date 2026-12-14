@@ -15,7 +15,12 @@ class Admin::ItemsController < Admin::ApplicationController
   end
 
   def index
-    @items = Item.order(:id).page(params[:page]).per(10)
+    if params[:item_name].present?
+      keyword = ActiveRecord::Base.sanitize_sql_like(params[:item_name])
+      @items = Item.where("name LIKE ?", "%#{keyword}%").order(:id).page(params[:page]).per(10)
+    else
+      @items = Item.order(:id).page(params[:page]).per(10)
+    end
   end
 
   def show
