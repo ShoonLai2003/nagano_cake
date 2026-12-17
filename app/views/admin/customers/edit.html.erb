@@ -1,0 +1,69 @@
+<h2><%= @customer.last_name %><%= @customer.first_name %>さんの会員情報編集</h2>
+
+<% if @customer.errors.any? %>
+  <ul>
+    <% @customer.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @customer, url: admin_customer_path(@customer), method: :patch do |f| %>
+  <table>
+    <tr>
+      <th>会員ID</th>
+      <td><%= @customer.id %></td>
+    </tr>
+
+    <tr>
+      <th>氏名</th>
+      <td>
+        <%= f.text_field :last_name %>
+        <%= f.text_field :first_name %>
+      </td>
+    </tr>
+
+    <tr>
+      <th>フリガナ</th>
+      <td>
+        <%= f.text_field :last_name_kana %>
+        <%= f.text_field :first_name_kana %>
+      </td>
+    </tr>
+
+    <tr>
+      <th>郵便番号</th>
+      <td><%= f.text_field :postal_code %></td>
+    </tr>
+
+    <tr>
+      <th>住所</th>
+      <td><%= f.text_field :address %></td>
+    </tr>
+
+    <tr>
+      <th>電話番号</th>
+      <td><%= f.text_field :telephone_number %></td>
+    </tr>
+
+    <tr>
+      <th>メールアドレス</th>
+      <td><%= f.email_field :email_address %></td>
+    </tr>
+
+    <tr>
+      <th>会員ステータス</th>
+      <td>
+        <%= f.radio_button :is_active, true %>
+        <%= f.label :is_active_true, "有効" %>
+
+        <%= f.radio_button :is_active, false %>
+        <%= f.label :is_active_false, "退会" %>
+      </td>
+    </tr>
+  </table>
+
+  <%= f.submit "変更を保存" %>
+<% end %>
+
+<%= link_to "会員詳細に戻る", admin_customer_path(@customer) %>

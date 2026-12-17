@@ -12,6 +12,9 @@ Rails.application.routes.draw do
     # 商品機能
     resources :items, only: [:new, :create, :index, :show, :edit, :update]
 
+    # 会員管理機能
+    resources :customers, only: [:index, :show, :edit, :update]
+
     # 他の管理者用ルーティング...
   end
 
