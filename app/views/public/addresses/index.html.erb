@@ -1,0 +1,66 @@
+<h2>配送先登録/一覧</h2>
+
+<% if @address.errors.any? %>
+  <ul>
+    <% @address.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= form_with model: @address, url: addresses_path, method: :post do |f| %>
+  <table>
+    <tr>
+      <th>郵便番号（ハイフンなし）</th>
+      <td>
+        <%= f.text_field :postal_code, placeholder: "0000000" %>
+      </td>
+    </tr>
+
+    <tr>
+      <th>住所</th>
+      <td>
+        <%= f.text_field :address, placeholder: "東京都渋谷区代々木神園町0-0" %>
+      </td>
+    </tr>
+
+    <tr>
+      <th>宛名</th>
+      <td>
+        <%= f.text_field :name, placeholder: "令和道子" %>
+      </td>
+    </tr>
+
+    <tr>
+      <td colspan="2">
+        <%= f.submit "新規登録" %>
+      </td>
+    </tr>
+  </table>
+<% end %>
+<hr>
+
+<table>
+  <thead>
+    <tr>
+      <th>郵便番号</th>
+      <th>住所</th>
+      <th>宛名</th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @addresses.each do |address| %>
+      <tr>
+        <td><%= address.postal_code %></td>
+        <td><%= address.address %></td>
+        <td><%= address.name %></td>
+        <td>
+          <%= link_to "編集する", edit_address_path(address) %>
+          <%= button_to "削除する", address_path(address), method: :delete, form: { data: { turbo_confirm: "本当に削除しますか？" } } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

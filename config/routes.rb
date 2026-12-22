@@ -41,6 +41,9 @@ Rails.application.routes.draw do
     # 商品機能
     resources :items, only: [:index, :show]
 
+    # 配送先機能
+    resources :addresses, only: [:index, :create, :edit, :update, :destroy]
+
     # 他の顧客用ルーティング...
   end
 end
