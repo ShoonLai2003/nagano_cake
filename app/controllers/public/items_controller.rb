@@ -18,5 +18,6 @@ class Public::ItemsController < Public::ApplicationController
 
   def show
     @item = Item.where(is_active: true).find(params[:id])
+    @cart_item = CartItem.new
   end
 end

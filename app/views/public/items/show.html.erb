@@ -18,4 +18,14 @@
   </p>
 </div>
 
+<% if authenticated_customer? %>
+  <%= form_with model: @cart_item, url: cart_items_path, method: :post do |f| %>
+    <p>数量を選択してください。</p>
+
+    <%= f.hidden_field :item_id, value: @item.id %>
+    <%= f.select :amount, *[1..10] %>
+    <%= f.submit "カートに入れる" %>
+  <% end %>
+<% end %>
+
 <%= link_to "商品一覧に戻る", items_path %>

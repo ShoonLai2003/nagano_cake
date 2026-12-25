@@ -41,6 +41,13 @@ Rails.application.routes.draw do
     # 商品機能
     resources :items, only: [:index, :show]
 
+    # カート機能
+    resources :cart_items, only: [:index, :create, :update, :destroy] do
+      collection do
+        delete :destroy_all
+      end
+    end
+
     # 配送先機能
     resources :addresses, only: [:index, :create, :edit, :update, :destroy]
 

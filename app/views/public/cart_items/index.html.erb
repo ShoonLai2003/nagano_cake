@@ -1,0 +1,48 @@
+<h2>ショッピングカート</h2>
+<%= button_to "カートを空にする", destroy_all_cart_items_path, method: :delete %>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>商品名</th>
+      <th>単価（税込）</th>
+      <th>数量</th>
+      <th>小計</th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @cart_items.each do |cart_item| %>
+      <tr>
+        <td>
+          <% if cart_item.item.image.attached? %>
+            <%= image_tag cart_item.item.image, width: 100 %>
+          <% end %>
+          <%= cart_item.item.name %>
+        </td>
+
+        <td><%= number_with_delimiter(cart_item.item.with_tax_price) %>円</td>
+
+        <td>
+          <%= form_with model: cart_item, url: cart_item_path(cart_item), method: :patch do |f| %>
+            <%= f.select :amount, *[1..10] %>
+            <%= f.submit "変更" %>
+          <% end %>
+        </td>
+
+        <td><%= number_with_delimiter(cart_item.subtotal) %>円</td>
+
+        <td>
+          <%= button_to "削除する", cart_item_path(cart_item), method: :delete %>
+        </td>
+
+        <% @total += cart_item.subtotal %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<p>合計金額：<%= number_with_delimiter(@total) %>円</p>
+
+<%= link_to "買い物を続ける", items_path %>

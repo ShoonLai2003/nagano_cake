@@ -52,6 +52,7 @@
             <% if authenticated_customer? %>
               <%= link_to "マイページ", mypage_path %>
               <%= link_to "商品一覧", items_path %>
+              <%= link_to "カート", cart_items_path %>
               <%= button_to "ログアウト", session_path, method: :delete %>
             <% else %>
               <%= link_to "商品一覧", items_path %>
